@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#EAF6FF">
+  <meta name="robots" content="noindex">
+  <title>SuperKlip</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: #111827;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255,255,255,.95) 0, rgba(255,255,255,0) 34%),
+        radial-gradient(circle at 90% 92%, rgba(255,255,255,.95) 0, rgba(255,255,255,0) 38%),
+        linear-gradient(155deg, #eaf7ff 0%, #e4f3ff 48%, #f7fbff 100%);
+    }
+
+    .card {
+      width: min(100%, 460px);
+      padding: 30px 20px 22px;
+      text-align: center;
+      border-radius: 34px;
+      border: 1px solid rgba(203, 225, 242, .85);
+      background: linear-gradient(180deg, rgba(255,255,255,.97), rgba(247,251,255,.97));
+      box-shadow:
+        0 18px 50px rgba(31, 111, 172, .10),
+        0 2px 8px rgba(31, 111, 172, .05);
+    }
+
+    .brand {
+      margin: 0 0 14px;
+      font-size: clamp(30px, 8vw, 42px);
+      font-weight: 800;
+      letter-spacing: -.6px;
+      color: #169FE3;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(27px, 6.5vw, 34px);
+      line-height: 1.18;
+      font-weight: 800;
+      letter-spacing: -.4px;
+    }
+
+    .sub {
+      margin: 0 auto 22px;
+      max-width: 390px;
+      font-size: clamp(15px, 4vw, 18px);
+      line-height: 1.4;
+      color: #64748B;
+    }
+
+    .art {
+      width: 100%;
+      aspect-ratio: 520 / 340;
+      margin-bottom: 18px;
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1px solid #e5e7eb;
+      background: #f2f4f7;
+    }
+
+    .art svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 76px;
+      padding: 14px 16px;
+      border-radius: 20px;
+      text-decoration: none;
+      color: #ffffff;
+      font-size: clamp(20px, 5.4vw, 28px);
+      font-weight: 800;
+      letter-spacing: .3px;
+      background: linear-gradient(135deg, #1CA8EF 0%, #128FD4 100%);
+      box-shadow: 0 10px 24px rgba(18, 143, 212, .28);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .btn:active {
+      transform: scale(.98);
+      box-shadow: 0 5px 14px rgba(18, 143, 212, .22);
+    }
+
+    .btn .arrow {
+      font-size: 1.15em;
+      line-height: 1;
+    }
+
+    .play-note {
+      margin: 14px 0 0;
+      font-size: 15px;
+      color: #64748B;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">SuperKlip</div>
+
+    <h1>¡Te han compartido una<br>publicación!</h1>
+
+    <p class="sub">Descarga SuperKlip para ver esta foto o video.</p>
+
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 520 340" xmlns="http://www.w3.org/2000/svg">
+        <rect width="520" height="340" fill="#F2F4F7"/>
+        <rect x="126" width="268" height="340" fill="#FFFFFF"/>
+
+        <ellipse cx="174" cy="225" rx="64" ry="62" fill="#F5B34D"/>
+        <ellipse cx="347" cy="221" rx="82" ry="78" fill="#F6B24A"/>
+        <ellipse cx="224" cy="143" rx="42" ry="32" fill="#F7C95F"/>
+
+        <path d="M170 120 C150 66, 212 58, 230 92" fill="none" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round"/>
+        <path d="M205 248 C188 278, 160 266, 152 242" fill="none" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round"/>
+
+        <path d="M172 82 l5 10 10 5 -10 5 -5 10 -5 -10 -10 -5 10 -5z" fill="#F5B34D"/>
+        <path d="M196 68 l3 6 6 3 -6 3 -3 6 -3 -6 -6 -3 6 -3z" fill="#F5B34D"/>
+        <path d="M327 69 l8 3 M333 83 l8 1 M322 61 l4 8" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+
+        <g transform="rotate(7 315 185)">
+          <rect x="248" y="67" width="154" height="248" rx="28" fill="#2E3641"/>
+          <rect x="272" y="78" width="106" height="12" rx="6" fill="#3D4653"/>
+        </g>
+
+        <g transform="rotate(-4 285 178)">
+          <rect x="216" y="46" width="152" height="246" rx="27" fill="#4C7DFF"/>
+          <rect x="227" y="57" width="130" height="224" rx="20" fill="#3E6FF7"/>
+          <circle cx="334" cy="73" r="3" fill="#DCE8FF"/>
+          <circle cx="341" cy="73" r="3" fill="#DCE8FF"/>
+          <circle cx="348" cy="73" r="3" fill="#DCE8FF"/>
+          <polygon points="278,128 278,196 338,162" fill="#FFFFFF"/>
+          <path d="M242 244 L242 266 Q242 276 252 276 L274 276"
+                fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+
+    <a class="btn"
+       href="https://play.google.com/store/apps/details?id=com.pagocode.app"
+       aria-label="Descargar SuperKlip desde Google Play">
+      <span class="arrow">↓</span>
+      <span>DESCARGAR SUPERKLIP</span>
+    </a>
+
+    <p class="play-note">Disponible en Google Play</p>
+  </main>
+
+  <script>
+    (function () {
+      var ruta = window.location.pathname;
+      var esCompartido = /^\/(post|pic)\//i.test(ruta);
+      var esPreview = /\/404\.html$/i.test(ruta);
+
+      if (!esCompartido && !esPreview) {
+        window.location.replace('/');
+      }
+    })();
+  </script>
+</body>
+</html>
