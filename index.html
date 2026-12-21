@@ -7865,7 +7865,7 @@ function construirPostHTML(post) {
                 <span id="comment-count-${post.k}">${numComentarios}</span>
             </button>
 
-            <button class="action-icon" onclick="event.stopPropagation(); abrirModalCompartir('${ytId}', '${escapeHtml(post.texto.substring(0,30))}...')">
+            <button class="action-icon" onclick="event.stopPropagation(); abrirModalCompartir('${post.k}', '${escapeHtml(post.texto.substring(0,30))}...', 'post')">
                 <i class="fas fa-share"></i>
                 <span>Share</span>
             </button>
@@ -14857,7 +14857,7 @@ window.likePhoto = (key, ownerUid, btn) => {
 
 let contenidoParaCompartir = null;
 
-window.abrirModalCompartir = (id, titulo, tipo = 'video') => {
+window.abrirModalCompartir = (id, titulo, tipo = 'post') => {
     contenidoParaCompartir = { id: id, titulo: titulo, tipo: tipo };
     document.getElementById('modalCompartir').style.display = 'flex';
     renderizarListaCompartir();
@@ -14886,12 +14886,10 @@ function renderizarListaCompartir() {
 window.enviarVideoA = (targetUid, targetName) => {
     if (!contenidoParaCompartir) return;
     const chatId = [idAuditor, targetUid].sort().join('_');
-    let link = "";
-    if (contenidoParaCompartir.tipo === 'video') {
-        link = `https://youtu.be/${contenidoParaCompartir.id}`;
-    } else {
-        link = `https://pagocode.app/pic/${contenidoParaCompartir.id}`;
-    }
+    const esFoto = contenidoParaCompartir.tipo === 'foto';
+    const link = esFoto
+        ? `https://codecash.space/pic/${contenidoParaCompartir.id}`
+        : `https://codecash.space/post/${contenidoParaCompartir.id}`;
     const mensajeFinal = `${contenidoParaCompartir.titulo}\n${link}`;
     db.ref(`chats_privados/${chatId}`).push({
         uid: idAuditor, texto: mensajeFinal,
@@ -14899,7 +14897,7 @@ window.enviarVideoA = (targetUid, targetName) => {
     });
     db.ref(`users/${targetUid}/notifications`).push({
         from: myCurrentKey, fromName: getMiNombre(), type: 'chat_privado',
-        text: `Te compartió ${contenidoParaCompartir.tipo === 'video' ? 'un video' : 'una foto'}`,
+        text: `Te compartió ${esFoto ? 'una foto' : 'una publicación'}`,
         extra: idAuditor, timestamp: firebase.database.ServerValue.TIMESTAMP, read: false
     });
     document.getElementById('modalCompartir').style.display = 'none';
@@ -16061,10 +16059,7 @@ window.verEstadisticasPost = () => {
 window.compartirPostWhatsapp = () => {
     if (!postSeleccionadoData || !postSeleccionadoKey) return;
     let texto = postSeleccionadoData.texto || "Mira esta publicación en SuperKlip";
-    let link = "";
-    const ytId = getYouTubeID(postSeleccionadoData.musica);
-    if (ytId) { link = `https://youtu.be/${ytId}`; }
-    else { link = `https://pagocode.app/post/${postSeleccionadoKey}`; }
+    const link = `https://codecash.space/post/${postSeleccionadoKey}`;
     const mensaje = `${texto}\n${link}`;
     const url = `https://wa.me/?text=${encodeURIComponent(mensaje)}`;
     document.getElementById('modalPostOptions').style.display = 'none';
